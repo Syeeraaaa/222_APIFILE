@@ -1,3 +1,4 @@
+
 module.exports = (sequelize, DataTypes) => {
     const Penulis = sequelize.define("Penulis", {
         id: {
@@ -5,7 +6,7 @@ module.exports = (sequelize, DataTypes) => {
             primaryKey: true,
             autoIncrement: true
         },
-        nama:{
+        nama: {
             type: DataTypes.STRING,
             allowNull: false,
         },
@@ -18,16 +19,16 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.STRING,
             allowNull: false
         },
-    },
-    {
+    }, {
         tableName: "penulis",
         timestamps: true
     });
-    Penulis.password = (models) => {
+
+    Penulis.associate = (models) => {
         Penulis.hasMany(models.Komik, {
             foreignKey: "penulis_id",
             as: "komik"
         });
     };
-        return Penulis;
-}
+    return Penulis;
+};
