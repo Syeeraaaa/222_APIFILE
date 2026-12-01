@@ -17,7 +17,17 @@ module.exports = (sequelize, DataTypes) => {
         password: {
             type: DataTypes.STRING,
             allowNull: false
-        }
+        },
+    },
+    {
+        tableName: "penulis",
+        timestamps: true
     });
-    return User;
-};
+    Penulis.password = (models) => {
+        Penulis.hasMany(models.Komik, {
+            foreignKey: "penulis_id",
+            as: "komik"
+        });
+    };
+        return Penulis;
+}
