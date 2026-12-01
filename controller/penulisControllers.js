@@ -1,37 +1,41 @@
 const db = require("../models");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const penulis = require("../models/penulis");
 const Penulis = db.Penulis;
 
 async function register(req, res) {
   try {
     const { nama, email, password } = req.body;
     if (!nama || !email || !password) {
-      return res.status(400).json({ 
-        message: "Nama, Email dan password wajib diisi." 
-        });
+      return res.status(400).json({
+        message: "Nama, Email dan password wajib diisi.",
+      });
     }
 
-    const existingPenulis = await penulis.findOne
-    ({ where: { email } 
+    const existingPenulis = await Penulis.findOne({
+      where: { email },
     });
-    
+
     if (existingPenulis) {
-      return res.status(400).json({ 
-        message: "Email sudah terdaftar" 
-    });
+      return res.status(400).json({
+        message: "Email sudah terdaftar",
+      });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const penulis = await Penulis.create({
+    const newPenulis = await Penulis.create({
       nama,
       email,
       password: hashedPassword,
     });
+
     return res.status(201).json({
       message: "Register berhasil",
-      data: { id: penulis.id, email: penulis.email },
+      data: {
+        id: newPenulis.id,
+        nama: newPenulis.nama,
+        email: newPenulis.email,
+      },
     });
   } catch (err) {
     console.error("Error register:", err.message);
@@ -59,11 +63,7 @@ async function login(req, res) {
     const token = jwt.sign(
       { id: penulis.id, email: penulis.email },
       process.env.JWT_SECRET,
-      { expiresIn: process.env.JWT_EXPIRES},
-      process.env.JWT_SECRET,
-      {
-        expiresIn: process.env.JWT_EXPIRES || "id"
-      }
+      { expiresIn: process.env.JWT_EXPIRES || "1d" }
     );
 
     return res.status(200).json({

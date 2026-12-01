@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const penulisController = require("../controller/penulisController");
+const penulisController = require("../controller/penulisControllers");
 const komikController = require("../controller/komikController");
 const genreController = require("../controller/genreController");
 const authMiddleware = require("../middleware/authMiddleware");
@@ -17,6 +17,6 @@ router.delete("/genre/:id", authMiddleware, genreController.remove);
 router.get("/komik", authMiddleware, komikController.getAll);
 router.post("/komik", authMiddleware, uploadMiddleware.single("gambar"), komikController.create);
 router.put("/komik/:id", authMiddleware, komikController.update);
-router.delete("/komik/:id", authMiddleware, komikController.remove);
+router.delete("/komik/:id", authMiddleware, komikController.deleteKomik);
 
 module.exports = router;
